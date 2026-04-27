@@ -1,0 +1,46 @@
+name: CI/CD Demo
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  ci:
+    name: Test and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Run build
+        run: npm run build
+
+  cd:
+    name: Simulated Deployment
+    runs-on: ubuntu-latest
+    needs: ci
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deploy simulation
+        run: |
+          echo "Pulling latest code..."
+          echo "Building production image..."
+          echo "Stopping old container..."
+          echo "Starting new container..."
+          echo "Deployment successful!"
