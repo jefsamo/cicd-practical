@@ -17,7 +17,7 @@ test("GET /health should return ok", async () => {
   assert.strictEqual(response.body.status, "ok");
 });
 test("GET /home should return ok", async () => {
-  const response = await request(app).get("/health");
+  const response = await request(app).get("/home");
 
   assert.strictEqual(response.status, 200);
   assert.strictEqual(response.body.message, "Welcome to the Home page");
