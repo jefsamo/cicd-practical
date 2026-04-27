@@ -13,6 +13,11 @@ app.get("/health", (req, res) => {
     status: "ok",
   });
 });
+app.get("/home", (req, res) => {
+  res.json({
+    message: "Welcome to the Home page",
+  });
+});
 
 const PORT = process.env.PORT || 3000;
 
